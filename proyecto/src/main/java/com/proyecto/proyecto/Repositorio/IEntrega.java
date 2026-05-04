@@ -1,0 +1,12 @@
+package com.proyecto.proyecto.Repositorio;
+
+import com.proyecto.proyecto.Modelo.MEntrega;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface IEntrega extends JpaRepository<MEntrega, String> {
+    List<MEntrega> findByAsignacion(String Asignacion);
+}
