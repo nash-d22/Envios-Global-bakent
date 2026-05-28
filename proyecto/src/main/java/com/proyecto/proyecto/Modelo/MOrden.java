@@ -1,6 +1,9 @@
 package com.proyecto.proyecto.Modelo;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
+
+import java.util.List;
 
 @Entity
 @Table (name = "orden")
@@ -8,12 +11,12 @@ public class MOrden {
     //Atributos
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    String ideOrden;
+    Integer ideorden;
 
     @Column (length = 150,nullable = false)
-    String ideUsuario;
+    Integer ideusuario;
     @Column (length = 150,nullable = false)
-    String fecha_creacion;
+    Integer fecha_creacion;
     @Column (length = 150,nullable = false)
     String estado;
     @Column (length = 150,nullable = false)
@@ -23,11 +26,26 @@ public class MOrden {
     @Column (length = 150,nullable = false)
     String ideRuta;
     //Relaciones
+    @ManyToOne
+    @JoinColumn(name = "id_usuario", nullable = false)
+    @JsonBackReference
+    private MUsuario usuario;
+
+    @ManyToOne
+    @JoinColumn(name = "id_ruta")
+    private MRuta ruta;
+
+    @OneToMany(mappedBy = "orden")
+    private List<MPaquete> paquetes;
+
+    @OneToOne(mappedBy = "orden")
+    private MAsignacion asignacion;
+
 
     //Constructor
-    public MOrden(String ideOrden, String ideUsuario, String fecha_creacion, String estado, double total, String observaciones, String ideRuta) {
-        this.ideOrden = ideOrden;
-        this.ideUsuario = ideUsuario;
+    public MOrden(Integer ideorden, Integer ideusuario, Integer fecha_creacion, String estado, double total, String observaciones, String ideRuta) {
+        this.ideorden = ideorden;
+        this.ideusuario = ideusuario;
         this.fecha_creacion = fecha_creacion;
         this.estado = estado;
         this.total = total;
@@ -39,27 +57,29 @@ public class MOrden {
     }
 
     //Encapsulamiento
-    public String getIdeOrden() {
-        return ideOrden;
+
+
+    public Integer getIdeorden() {
+        return ideorden;
     }
 
-    public void setIdeOrden(String ideOrden) {
-        this.ideOrden = ideOrden;
+    public void setIdeorden(Integer ideOrden) {
+        this.ideorden = ideOrden;
     }
 
-    public String getIdeUsuario() {
-        return ideUsuario;
+    public Integer getIdeusuario() {
+        return ideusuario;
     }
 
-    public void setIdeUsuario(String ideUsuario) {
-        this.ideUsuario = ideUsuario;
+    public void setIdeusuario(Integer ideUsuario) {
+        this.ideusuario = ideUsuario;
     }
 
-    public String getFecha_creacion() {
+    public Integer getFecha_creacion() {
         return fecha_creacion;
     }
 
-    public void setFecha_creacion(String fecha_creacion) {
+    public void setFecha_creacion(Integer fecha_creacion) {
         this.fecha_creacion = fecha_creacion;
     }
 

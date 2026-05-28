@@ -7,6 +7,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface IOrden extends JpaRepository<MOrden, String> {
-    List<MOrden> findByNombre(String nombre);
+public interface IOrden extends JpaRepository<MOrden,Integer> {
+    // List<MOrden> findByNombre(String nombre);
 }

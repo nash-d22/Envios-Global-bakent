@@ -43,13 +43,15 @@ public class SPaquete {
         }
     }
     //colsulta paquete por nombre
+    /*
     public List<MPaquete> buscarPaquetespornombre(String nombre ) throws Exception{
         try {
             return ipaquete.findByNombre(nombre);
         }catch(Exception error){
             throw  new Exception(error.getMessage());
         }
-    }
+    } */
+
     //modificar paquete
     public MPaquete editarPaquete(MPaquete mPaquete) throws Exception{
         try {

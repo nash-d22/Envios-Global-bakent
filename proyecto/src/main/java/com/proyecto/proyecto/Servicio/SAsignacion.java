@@ -32,7 +32,7 @@ public class SAsignacion {
     //consulta por llave
     public MAsignacion buscarporide (MAsignacion mAsignacion) throws Exception{
         try {
-            Optional<MAsignacion> asignacionEncontrada=iAsignacion.findById(mAsignacion.getIdeAsignacion());
+            Optional<MAsignacion> asignacionEncontrada=iAsignacion.findById(mAsignacion.getIdeasignacion());
             if(asignacionEncontrada.isPresent()){
                 return asignacionEncontrada.get();
             }else {
@@ -54,11 +54,11 @@ public class SAsignacion {
     //editar asignacion
     public MAsignacion editar(MAsignacion mAsignacion) throws Exception{
         try {
-            Optional<MAsignacion>asignacionEncontrada=iAsignacion.findById(mAsignacion.getIdeAsignacion());
+            Optional<MAsignacion>asignacionEncontrada=iAsignacion.findById(mAsignacion.getIdeasignacion());
             if(asignacionEncontrada.isPresent()){
                 MAsignacion nuevaAsignacion=asignacionEncontrada.get();
                 nuevaAsignacion.setEstado(mAsignacion.getEstado());
-                nuevaAsignacion.setIdeAsignacion(mAsignacion.getIdeAsignacion());
+                nuevaAsignacion.setIdeasignacion(mAsignacion.getIdeasignacion());
                 nuevaAsignacion.setFecha_asignacion(mAsignacion.getFecha_asignacion());
                 nuevaAsignacion.setIdeOrden(mAsignacion.getIdeOrden());
                 nuevaAsignacion.setIderepartidor(mAsignacion.getIderepartidor());
@@ -74,7 +74,7 @@ public class SAsignacion {
     //eliminar asignacion
     public Boolean eliminar (MAsignacion mAsignacion) throws Exception{
         try {
-            iAsignacion.deleteById(mAsignacion.getIdeAsignacion());
+            iAsignacion.deleteById(mAsignacion.getIdeasignacion());
             return true;
         }catch(Exception error){
             throw new Exception(error.getMessage());

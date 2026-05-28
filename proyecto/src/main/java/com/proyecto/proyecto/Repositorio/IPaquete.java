@@ -7,6 +7,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface IPaquete extends JpaRepository<MPaquete, String> {
-    List<MPaquete> findByNombre(String nombre);
+public interface IPaquete extends JpaRepository<MPaquete,Integer> {
+   // List<MPaquete> findByNombre(String nombre);
 }

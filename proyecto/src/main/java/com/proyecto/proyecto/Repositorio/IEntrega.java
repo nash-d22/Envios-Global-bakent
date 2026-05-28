@@ -7,6 +7,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface IEntrega extends JpaRepository<MEntrega, String> {
+public interface IEntrega extends JpaRepository<MEntrega, Integer> {
     List<MEntrega> findByAsignacion(String Asignacion);
 }

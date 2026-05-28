@@ -32,7 +32,7 @@ public class SCalificacion {
     //consulta por llave primaria
     public MCalificacion buscarMCalificacion(MCalificacion mCalificacion)throws Exception{
         try{
-            Optional<MCalificacion>calificacionencontrada=iCalificacion.findById(String.valueOf(mCalificacion.getIdcalificacion()));
+            Optional<MCalificacion>calificacionencontrada=iCalificacion.findById(Integer.valueOf(mCalificacion.getIdcalificacion()));
             if(calificacionencontrada.isPresent()){
                 return calificacionencontrada.get();
 
@@ -56,7 +56,7 @@ public class SCalificacion {
     //editar calificacion
     public MCalificacion editarMCalificacion(MCalificacion mCalificacion)throws Exception{
         try{
-            Optional<MCalificacion>calificacionencontrada=iCalificacion.findById(String.valueOf(mCalificacion.getIdcalificacion()));
+            Optional<MCalificacion>calificacionencontrada=iCalificacion.findById(Integer.valueOf(mCalificacion.getIdcalificacion()));
             if(calificacionencontrada.isPresent()){
                 MCalificacion nuevaCalificacion=calificacionencontrada.get();
                 nuevaCalificacion.setIdcalificacion(mCalificacion.getIdcalificacion());

@@ -39,7 +39,7 @@ public class CUsuario {
     }
     //Consulta por ide
     @GetMapping("/{ideusuario}")
-    public ResponseEntity<?> consultaIndividualID(@PathVariable MUsuario ideusuario) throws Exception {
+    public ResponseEntity<?> consultaIndividualID(@PathVariable Integer ideusuario) throws Exception {
         try {
             return ResponseEntity.status(HttpStatus.OK).body(this.sUsuario.consultaPorId(ideusuario));
         }catch (Exception error){
@@ -58,9 +58,9 @@ public class CUsuario {
     }
     //Modificar un registro Usuario
     @PutMapping("/{ideusuario}")
-    public ResponseEntity<?> modificarRegistroUsuario(@PathVariable String ideusuario, @RequestBody MUsuario mUsuario) throws Exception {
+    public ResponseEntity<?> modificarRegistroUsuario(@PathVariable Integer ideusuario, @RequestBody MUsuario mUsuario) throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sUsuario.modificarRegistroUsuario(mUsuario));
+            return ResponseEntity.status(HttpStatus.OK).body(this.sUsuario.modificarRegistroUsuario(ideusuario, mUsuario));
         }catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
 
@@ -68,7 +68,7 @@ public class CUsuario {
     }
     //Eliminar registro usuario
     @DeleteMapping("/{ideusuario}")
-    public ResponseEntity<?> removerRegistroUsuario(@PathVariable String ideusuario) throws Exception {
+    public ResponseEntity<?> removerRegistroUsuario(@PathVariable Integer ideusuario) throws Exception {
         try {
             return ResponseEntity.status(HttpStatus.OK).body(this.sUsuario.eliminarRegistroUsuario(ideusuario));
         }catch (Exception error) {

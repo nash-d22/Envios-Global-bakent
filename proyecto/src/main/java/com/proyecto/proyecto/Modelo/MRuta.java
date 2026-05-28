@@ -2,12 +2,14 @@ package com.proyecto.proyecto.Modelo;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 @Table(name = "Ruta")
 public class MRuta {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    String ideruta;
+    Integer ideruta;
     @Column(length = 100,nullable = false)
     String Nombre;
     @Column(length = 150,nullable = false)
@@ -22,9 +24,10 @@ public class MRuta {
     String activo ;
 
     //Relaciones
-
+    @OneToMany(mappedBy = "ruta")
+    private List<MOrden> ordenes;
     //Constructor
-    public MRuta(String ideRuta, String nombre, String origen, String destino, String direccion, String tiempo_estimado, String activo) {
+    public MRuta(Integer ideRuta, String nombre, String origen, String destino, String direccion, String tiempo_estimado, String activo) {
         this.ideruta = ideRuta;
         Nombre = nombre;
         this.origen = origen;
@@ -38,11 +41,14 @@ public class MRuta {
     }
 
     //Encapsulamiento
-    public String getIderuta() {
+
+
+    public Integer getIderuta() {
         return ideruta;
     }
-    public void setIderuta(String ideRuta) {
-        this.ideruta = ideRuta;
+
+    public void setIderuta(Integer ideruta) {
+        this.ideruta = ideruta;
     }
 
     public String getNombre() {

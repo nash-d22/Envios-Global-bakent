@@ -1,10 +1,8 @@
 package com.proyecto.proyecto.Modelo;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import jakarta.persistence.*;
+@Entity
 public class MCalificacion {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -20,6 +18,14 @@ public class MCalificacion {
     @Column(length = 100,nullable = false)
     String fecha;
     //Relaciones
+    @ManyToOne
+    @JoinColumn(name = "id_usuario", nullable = false)
+    private MUsuario usuario;
+
+    @OneToOne
+    @JoinColumn(name = "id_entrega", nullable = false)
+    private MEntrega entrega;
+
 
     //Constructor
     public MCalificacion(Integer id_calificacion, Integer id_entrega, Integer id_usuario, Integer puntuacion, String comentario, String fecha) {

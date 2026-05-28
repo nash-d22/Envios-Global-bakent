@@ -7,7 +7,7 @@ import jakarta.persistence.*;
 public class MAsignacion {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    String ideAsignacion;
+    Integer ideasignacion;
     @Column(length = 100,nullable = false)
     String ideOrden;
     @Column(length = 100,nullable = false)
@@ -20,10 +20,19 @@ public class MAsignacion {
     String notas_intarnas;
 
     //Relaciones
+    @OneToOne
+    @JoinColumn(name = "id_orden", nullable = false)
+    private MOrden orden;
 
+    @ManyToOne
+    @JoinColumn(name = "id_repartidor", nullable = false)
+    private MUsuario repartidor;
+
+    @OneToOne(mappedBy = "asignacion")
+    private MEntrega entrega;
     //Constructor
-    public MAsignacion(String ideAsignacion, String ideOrden, String iderepartidor, Integer fecha_asignacion, String estado, String notas_intarnas) {
-        this.ideAsignacion = ideAsignacion;
+    public MAsignacion(Integer ideasignacion, String ideOrden, String iderepartidor, Integer fecha_asignacion, String estado, String notas_intarnas) {
+        this.ideasignacion = ideasignacion;
         this.ideOrden = ideOrden;
         this.iderepartidor = iderepartidor;
         this.fecha_asignacion = fecha_asignacion;
@@ -35,12 +44,12 @@ public class MAsignacion {
     }
 
     //Encapsulamiento
-    public String getIdeAsignacion() {
-        return ideAsignacion;
+        public Integer getIdeasignacion() {
+        return ideasignacion;
     }
 
-    public void setIdeAsignacion(String ideAsignacion) {
-        this.ideAsignacion = ideAsignacion;
+    public void setIdeasignacion(Integer ideasignacion) {
+        this.ideasignacion = ideasignacion;
     }
 
     public String getIdeOrden() {

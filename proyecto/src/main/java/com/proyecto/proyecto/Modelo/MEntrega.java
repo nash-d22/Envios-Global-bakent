@@ -7,9 +7,9 @@ import jakarta.persistence.*;
 public class MEntrega {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    String identrega;
+    Integer identrega;
     @Column(length = 100,nullable = false)
-    String ideAsignacion;
+    Integer ideAsignacion;
     @Column(length = 100,nullable = false)
     Integer fecha_entrega;
     @Column(length = 100,nullable = false)
@@ -25,9 +25,14 @@ public class MEntrega {
     @Column(length = 100,nullable = false)
     Integer ubicacion_long;
     //Relaciones
+    @OneToOne
+    @JoinColumn(name = "id_asignacion", nullable = false)
+    private MAsignacion asignacion;
 
+    @OneToOne(mappedBy = "entrega")
+    private MCalificacion calificacion;
     //Constructor
-    public MEntrega(String identrega, String ideAsignacion, Integer fecha_entrega, String firma_receptor, String foto_evidencia, String entregado, String motivo_no_entrega, Integer ubicacion_lat, Integer ubicacion_long) {
+    public MEntrega(Integer identrega, Integer ideAsignacion, Integer fecha_entrega, String firma_receptor, String foto_evidencia, String entregado, String motivo_no_entrega, Integer ubicacion_lat, Integer ubicacion_long) {
         this.identrega = identrega;
         this.ideAsignacion = ideAsignacion;
         this.fecha_entrega = fecha_entrega;
@@ -44,17 +49,21 @@ public class MEntrega {
     }
 
     //Encapsulamineto
-    public String getIdentrega() {
+
+
+    public Integer getIdentrega() {
         return identrega;
     }
-    public void setIdentrega(String identrega) {
+
+    public void setIdentrega(Integer identrega) {
         this.identrega = identrega;
     }
 
-    public String getIdeAsignacion() {
+    public Integer getIdeAsignacion() {
         return ideAsignacion;
     }
-    public void setIdeAsignacion(String ideAsignacion) {
+
+    public void setIdeAsignacion(Integer ideAsignacion) {
         this.ideAsignacion = ideAsignacion;
     }
 

@@ -7,6 +7,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface IRuta extends JpaRepository<MRuta,String> {
+public interface IRuta extends JpaRepository<MRuta,Integer> {
     List<MRuta> findByNombre(String nombre);
 }

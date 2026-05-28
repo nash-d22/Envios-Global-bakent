@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface ICalificacion extends JpaRepository<MCalificacion, String> {
+public interface ICalificacion extends JpaRepository<MCalificacion, Integer> {
     List<MCalificacion> findBypuntuacion(String Puntuacion);
     List<MCalificacion> findBycomentario(String comentario);
 }

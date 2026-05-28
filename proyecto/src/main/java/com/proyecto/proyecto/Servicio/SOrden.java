@@ -30,9 +30,9 @@ public class SOrden {
         }
     }
     //consulta por llave primaria
-    public MOrden buscarOrden(MOrden morden) throws Exception{
+    public MOrden buscarOrden(Integer ideorden) throws Exception{
         try {
-            Optional<MOrden> ordenEncontrada=iorden.findById(morden.getIdeOrden());
+            Optional<MOrden> ordenEncontrada=iorden.findById(ideorden);
             if(ordenEncontrada.isPresent()){
                 return ordenEncontrada.get();
             }else {
@@ -43,28 +43,29 @@ public class SOrden {
         }
     }
     //consulta por nombre
-    public List<MOrden> buscarOrdenNombre(String nombre) throws Exception{
+    /*public List<MOrden> buscarOrdenNombre(String nombre) throws Exception{
         try {
             return iorden.findByNombre(nombre);
         }catch(Exception error){
             throw new Exception(error.getMessage());
         }
 
-    }
+    }*/
+
     //modificar Orden
-    public MOrden editarOrden(MOrden morden)throws Exception{
+    public MOrden editarOrden(MOrden mOrden,Integer ideorden)throws Exception{
         try {
-            Optional<MOrden>  ordenEncontrada=iorden.findById(morden.getIdeOrden());
+            Optional<MOrden>  ordenEncontrada=iorden.findById(ideorden);
             if (ordenEncontrada.isPresent()) {
-                MOrden NuevaOrden=ordenEncontrada.get();
-                NuevaOrden.setIdeOrden(morden.getIdeOrden());
-                NuevaOrden.setIdeUsuario(morden.getIdeUsuario());
-                NuevaOrden.setIdeRuta(String.valueOf(morden.getIdeRuta()));
-                NuevaOrden.setFecha_creacion(morden.getFecha_creacion());
-                NuevaOrden.setEstado(morden.getEstado());
-                NuevaOrden.setObservaciones(morden.getObservaciones());
-                NuevaOrden.setTotal(morden.getTotal());
-                return iorden.save(NuevaOrden);
+                MOrden nuevaorden=ordenEncontrada.get();
+                nuevaorden.setEstado(mOrden.getEstado());
+                nuevaorden.setTotal(mOrden.getTotal());
+                nuevaorden.setObservaciones(mOrden.getObservaciones());
+                nuevaorden.setIdeusuario(mOrden.getIdeusuario());
+                nuevaorden.setIdeorden(mOrden.getIdeorden());
+                nuevaorden.setIdeRuta(mOrden.getIdeRuta());
+                nuevaorden.setFecha_creacion(mOrden.getFecha_creacion());
+                return iorden.save(nuevaorden);
             }else  {
                 throw new Exception("Orden no encontrado");
             }
@@ -73,11 +74,11 @@ public class SOrden {
         }
     }
     //eliminar orden
-    public Boolean eliminarOrden(MOrden morden)throws Exception{
+    public Boolean eliminarOrden(Integer ideorden)throws Exception{
         try {
-            Optional<MOrden>ordenEncontrada=iorden.findById(morden.getIdeOrden());
+            Optional<MOrden>ordenEncontrada=iorden.findById(ideorden);
             if (ordenEncontrada.isPresent()) {
-                iorden.deleteById(morden.getIdeOrden());
+                iorden.deleteById(ideorden);
                 return true;
             }else  {
                 throw new Exception("Orden no encontrado");

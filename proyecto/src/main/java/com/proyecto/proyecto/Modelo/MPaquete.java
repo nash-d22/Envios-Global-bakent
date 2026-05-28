@@ -1,15 +1,18 @@
 package com.proyecto.proyecto.Modelo;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+
+import java.util.List;
 
 @Entity
 @Table(name = "Paquetes")
 public class MPaquete {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-   String idePaquete;
+    Integer idePaquete;
     @Column(length = 100,nullable = false)
-    String ideOrden;
+    Integer ideOrden;
     @Column(length = 250,nullable = false)
     String descripcion;
     @Column(length = 100,nullable = false)
@@ -26,9 +29,11 @@ public class MPaquete {
     String codigo_rastro;
 
     //Relaciones
-
+    @ManyToOne
+    @JoinColumn(name = "id_orden", nullable = false)
+    private MOrden orden;
     //Constructor
-    public MPaquete(String idePaquete, String ideOrden, String descripcion, double peso_kg, double lardo_cm, double ancho_cm, double alto_cm, String fragil, String codigo_rastro) {
+    public MPaquete(Integer idePaquete, Integer ideOrden, String descripcion, double peso_kg, double lardo_cm, double ancho_cm, double alto_cm, String fragil, String codigo_rastro) {
         this.idePaquete = idePaquete;
         this.ideOrden = ideOrden;
         this.descripcion = descripcion;
@@ -44,18 +49,22 @@ public class MPaquete {
     }
 
     //Encapsulamiento
-    public String getIdePaquete() {
-        return idePaquete;
-    }
-    public void setIdePaquete(String idePaquete) {
-        this.idePaquete = idePaquete;
-    }
 
-    public String getIdeOrden() {
+
+    public Integer getIdeOrden() {
         return ideOrden;
     }
-    public void setIdeOrden(String ideOrden) {
+
+    public void setIdeOrden(Integer ideOrden) {
         this.ideOrden = ideOrden;
+    }
+
+    public Integer getIdePaquete() {
+        return idePaquete;
+    }
+
+    public void setIdePaquete(Integer idePaquete) {
+        this.idePaquete = idePaquete;
     }
 
     public String getDescripcion() {

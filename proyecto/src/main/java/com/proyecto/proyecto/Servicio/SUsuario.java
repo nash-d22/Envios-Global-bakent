@@ -35,9 +35,9 @@ public class SUsuario {
     }
 
     //Consulta individual por llave primaria
-    public MUsuario consultaPorId(MUsuario mUsuario) throws  Exception{
+    public MUsuario consultaPorId(Integer ideusuario) throws  Exception{
         try {
-            Optional<MUsuario> registroEncontrado=iUsuario.findById(mUsuario.getIdeusuario());
+            Optional<MUsuario> registroEncontrado=iUsuario.findById(ideusuario);
             if(registroEncontrado.isPresent()){
                 return registroEncontrado.get();
             }else {
@@ -58,7 +58,7 @@ public class SUsuario {
     }
 
     //Modificar un registro
-    public MUsuario modificarRegistroUsuario(MUsuario mUsuario) throws  Exception{
+    public MUsuario modificarRegistroUsuario(Integer ideusuario,MUsuario mUsuario) throws  Exception{
         try{
             Optional<MUsuario>  registroEncontrado=iUsuario.findById(ideusuario);
             if(registroEncontrado.isPresent()){
@@ -82,7 +82,7 @@ public class SUsuario {
     }
 
     //Eliminar un registro
-    public Boolean eliminarRegistroUsuario(String ideusuario) throws  Exception{
+    public Boolean eliminarRegistroUsuario(Integer ideusuario) throws  Exception{
         try {
             Optional<MUsuario> registroEncontrado=iUsuario.findById(ideusuario);
             if(registroEncontrado.isPresent()){

@@ -11,7 +11,7 @@ import java.util.List;
 public class MUsuario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    String ideusuario;
+    Integer ideusuario;
     @Column(length = 100,nullable = false)
     String nombre;
     @Column(length = 100,nullable = false)
@@ -30,13 +30,17 @@ public class MUsuario {
     String estado;
 
     //Relaciones
-    @OneToMany(mappedBy = "mUsuario")
+    @OneToMany(mappedBy = "usuario")
     @JsonManagedReference
-    List<MOrden> mOrdenes;
-    List<MAsignacion> mAsignaciones;
-    List<MCalificacion> mCalificaciones;
+    private List<MOrden> ordenes;
+
+    @OneToMany(mappedBy = "repartidor")
+    private List<MAsignacion> asignaciones;
+
+    @OneToMany(mappedBy = "usuario")
+    private List<MCalificacion> calificaciones;
     //Constructor
-    public MUsuario(String ideUsuario, String nombre, String gmail, String password, String telefono, String direccion, String rol, Integer fecha_registro, String estado) {
+    public MUsuario(Integer ideUsuario, String nombre, String gmail, String password, String telefono, String direccion, String rol, Integer fecha_registro, String estado) {
         this.ideusuario = ideUsuario;
         this.nombre = nombre;
         this.gmail = gmail;
@@ -51,11 +55,14 @@ public class MUsuario {
     }
 
     //Encapsulamiento
-    public String getIdeusuario() {
+
+
+    public Integer getIdeusuario() {
         return ideusuario;
     }
-    public void setIdeusuario(String ideUsuario) {
-        this.ideusuario = ideUsuario;
+
+    public void setIdeusuario(Integer ideusuario) {
+        this.ideusuario = ideusuario;
     }
 
     public String getNombre() {
