@@ -19,7 +19,7 @@ public class COrden {
         try {
             return ResponseEntity
                     .status(HttpStatus.CREATED)
-                    .body(this.sOrden.adicionarRegistroOrden(mOrden));
+                    .body(this.sOrden.adicionarOrden(mOrden));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
@@ -28,16 +28,16 @@ public class COrden {
     @GetMapping
     public ResponseEntity<?> listarRegistroOrden() throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sOrden.consultaGeneralOrden());
+            return ResponseEntity.status(HttpStatus.OK).body(this.sOrden.listarOrdens());
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
     }
 
     @GetMapping("/{ideorden}")
-    public ResponseEntity<?> consultaIndividualID(@PathVariable Integer ideorden) throws Exception {
+    public ResponseEntity<?> consultaIndividualID(@PathVariable Integer ideorden ,MOrden mOrden) throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sOrden.consultaPorId(ideorden));
+            return ResponseEntity.status(HttpStatus.OK).body(this.sOrden.buscarOrden(ideorden,mOrden));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
@@ -46,7 +46,7 @@ public class COrden {
     @PutMapping("/{ideorden}")
     public ResponseEntity<?> modificarRegistroOrden(@PathVariable Integer ideorden, @RequestBody MOrden mOrden) throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sOrden.modificarRegistroOrden(ideorden, mOrden));
+            return ResponseEntity.status(HttpStatus.OK).body(this.sOrden.editarOrden(mOrden));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
@@ -55,7 +55,7 @@ public class COrden {
     @DeleteMapping("/{ideorden}")
     public ResponseEntity<?> removerRegistroOrden(@PathVariable Integer ideorden) throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sOrden.eliminarRegistroOrden(ideorden));
+            return ResponseEntity.status(HttpStatus.OK).body(this.sOrden.eliminarOrden(ideorden));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }

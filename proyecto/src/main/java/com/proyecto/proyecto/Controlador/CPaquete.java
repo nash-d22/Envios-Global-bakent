@@ -19,7 +19,7 @@ public class CPaquete {
         try {
             return ResponseEntity
                     .status(HttpStatus.CREATED)
-                    .body(this.sPaquete.adicionarRegistroPaquete(mPaquete));
+                    .body(this.sPaquete.adicionarpaquete(mPaquete));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
@@ -28,16 +28,16 @@ public class CPaquete {
     @GetMapping
     public ResponseEntity<?> listarRegistroPaquete() throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sPaquete.consultaGeneralPaquete());
+            return ResponseEntity.status(HttpStatus.OK).body(this.sPaquete.listarPaquetes());
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
     }
 
     @GetMapping("/{idepaquete}")
-    public ResponseEntity<?> consultaIndividualID(@PathVariable Integer idepaquete) throws Exception {
+    public ResponseEntity<?> consultaIndividualID(@PathVariable Integer idepaquete,MPaquete mPaquete) throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sPaquete.consultaPorId(idepaquete));
+            return ResponseEntity.status(HttpStatus.OK).body(this.sPaquete.buscarPaquete(mPaquete));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
@@ -46,16 +46,16 @@ public class CPaquete {
     @PutMapping("/{idepaquete}")
     public ResponseEntity<?> modificarRegistroPaquete(@PathVariable Integer idepaquete, @RequestBody MPaquete mPaquete) throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sPaquete.modificarRegistroPaquete(idepaquete, mPaquete));
+            return ResponseEntity.status(HttpStatus.OK).body(this.sPaquete.editarPaquete(mPaquete));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
     }
 
     @DeleteMapping("/{idepaquete}")
-    public ResponseEntity<?> removerRegistroPaquete(@PathVariable Integer idepaquete) throws Exception {
+    public ResponseEntity<?> removerRegistroPaquete(@PathVariable Integer idepaquete,MPaquete mPaquete) throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sPaquete.eliminarRegistroPaquete(idepaquete));
+            return ResponseEntity.status(HttpStatus.OK).body(this.sPaquete.eliminarPaquete(mPaquete));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }

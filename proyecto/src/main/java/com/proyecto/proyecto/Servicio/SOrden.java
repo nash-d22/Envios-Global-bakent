@@ -30,7 +30,7 @@ public class SOrden {
         }
     }
     //consulta por llave primaria
-    public MOrden buscarOrden(Integer ideorden) throws Exception{
+    public MOrden buscarOrden(Integer ideorden , MOrden mOrden) throws Exception{
         try {
             Optional<MOrden> ordenEncontrada=iorden.findById(ideorden);
             if(ordenEncontrada.isPresent()){
@@ -53,8 +53,27 @@ public class SOrden {
     }*/
 
     //modificar Orden
-    public MOrden editarOrden(MOrden mOrden,Integer ideorden)throws Exception{
+    public MOrden editarOrden(MOrden mOrden)throws Exception{
         try {
+            Optional<MOrden> ordenEncontrada=iorden.findById(2);
+            if(ordenEncontrada.isPresent()){
+                MOrden nuevaorden=ordenEncontrada.get();
+                nuevaorden.setFecha_creacion(mOrden.getFecha_creacion());
+                nuevaorden.setObservaciones(mOrden.getObservaciones());
+                nuevaorden.setIdeRuta(nuevaorden.getIdeRuta());
+                nuevaorden.setEstado(nuevaorden.getEstado());
+                nuevaorden.setTotal(nuevaorden.getTotal());
+                nuevaorden.setIdeusuario(nuevaorden.getIdeusuario());
+                nuevaorden.setIdeorden(nuevaorden.getIdeorden());
+                return nuevaorden;
+
+            }
+            return iorden.save(new MOrden());
+        }catch(Exception error){
+            throw new Exception(error.getMessage());
+        }
+    }
+        /*try {
             Optional<MOrden>  ordenEncontrada=iorden.findById(ideorden);
             if (ordenEncontrada.isPresent()) {
                 MOrden nuevaorden=ordenEncontrada.get();
@@ -64,7 +83,7 @@ public class SOrden {
                 nuevaorden.setIdeusuario(mOrden.getIdeusuario());
                 nuevaorden.setIdeorden(mOrden.getIdeorden());
                 nuevaorden.setIdeRuta(mOrden.getIdeRuta());
-                nuevaorden.setFecha_creacion(mOrden.getFecha_creacion());
+                nuevaorden.setFecha_creacion(());
                 return iorden.save(nuevaorden);
             }else  {
                 throw new Exception("Orden no encontrado");
@@ -72,7 +91,7 @@ public class SOrden {
         }catch(Exception error){
             throw new Exception(error.getMessage());
         }
-    }
+    }*/
     //eliminar orden
     public Boolean eliminarOrden(Integer ideorden)throws Exception{
         try {
@@ -88,4 +107,6 @@ public class SOrden {
             throw new Exception(error.getMessage());
         }
     }
+
+
 }

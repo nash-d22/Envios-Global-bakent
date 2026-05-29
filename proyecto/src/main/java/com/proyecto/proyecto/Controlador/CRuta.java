@@ -19,7 +19,7 @@ public class CRuta {
         try {
             return ResponseEntity
                     .status(HttpStatus.CREATED)
-                    .body(this.sRuta.adicionarRegistroRuta(mRuta));
+                    .body(this.sRuta.adicionarRuta( mRuta ));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
@@ -28,16 +28,16 @@ public class CRuta {
     @GetMapping
     public ResponseEntity<?> listarRegistroRuta() throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sRuta.consultaGeneralRuta());
+            return ResponseEntity.status(HttpStatus.OK).body(this.sRuta.listarRutas());
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
     }
 
     @GetMapping("/{ideruta}")
-    public ResponseEntity<?> consultaIndividualID(@PathVariable Integer ideruta) throws Exception {
+    public ResponseEntity<?> consultaIndividualID(@PathVariable Integer ideruta , MRuta mRuta) throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sRuta.consultaPorId(ideruta));
+            return ResponseEntity.status(HttpStatus.OK).body(this.sRuta.Consultaid(mRuta));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
@@ -46,16 +46,16 @@ public class CRuta {
     @PutMapping("/{ideruta}")
     public ResponseEntity<?> modificarRegistroRuta(@PathVariable Integer ideruta, @RequestBody MRuta mRuta) throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sRuta.modificarRegistroRuta(ideruta, mRuta));
+            return ResponseEntity.status(HttpStatus.OK).body(this.sRuta.editarRuta(mRuta));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
     }
 
     @DeleteMapping("/{ideruta}")
-    public ResponseEntity<?> removerRegistroRuta(@PathVariable Integer ideruta) throws Exception {
+    public ResponseEntity<?> removerRegistroRuta(@PathVariable Integer ideruta , MRuta mRuta) throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sRuta.eliminarRegistroRuta(ideruta));
+            return ResponseEntity.status(HttpStatus.OK).body(this.sRuta.eliminarRuta(mRuta));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }

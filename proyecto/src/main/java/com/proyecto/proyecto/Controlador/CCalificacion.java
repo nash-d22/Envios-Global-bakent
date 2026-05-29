@@ -19,7 +19,7 @@ public class CCalificacion {
         try {
             return ResponseEntity
                     .status(HttpStatus.CREATED)
-                    .body(this.sCalificacion.adicionarRegistroCalificacion(mCalificacion));
+                    .body(this.sCalificacion.adicionarMCalificacion(mCalificacion));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
@@ -28,16 +28,16 @@ public class CCalificacion {
     @GetMapping
     public ResponseEntity<?> listarRegistroCalificacion() throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sCalificacion.consultaGeneralCalificacion());
+            return ResponseEntity.status(HttpStatus.OK).body(this.sCalificacion.listarMCalificacion());
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
     }
 
     @GetMapping("/{idecalificacion}")
-    public ResponseEntity<?> consultaIndividualID(@PathVariable Integer idecalificacion) throws Exception {
+    public ResponseEntity<?> consultaIndividualID(@PathVariable Integer idecalificacion,MCalificacion mCalificacion) throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sCalificacion.consultaPorId(idecalificacion));
+            return ResponseEntity.status(HttpStatus.OK).body(this.sCalificacion.buscarMCalificacion(mCalificacion));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
@@ -46,16 +46,16 @@ public class CCalificacion {
     @PutMapping("/{idecalificacion}")
     public ResponseEntity<?> modificarRegistroCalificacion(@PathVariable Integer idecalificacion, @RequestBody MCalificacion mCalificacion) throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sCalificacion.modificarRegistroCalificacion(idecalificacion, mCalificacion));
+            return ResponseEntity.status(HttpStatus.OK).body(this.sCalificacion.editarMCalificacion(mCalificacion));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
     }
 
     @DeleteMapping("/{idecalificacion}")
-    public ResponseEntity<?> removerRegistroCalificacion(@PathVariable Integer idecalificacion) throws Exception {
+    public ResponseEntity<?> removerRegistroCalificacion(@PathVariable Integer idecalificacion,MCalificacion mCalificacion) throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sCalificacion.eliminarRegistroCalificacion(idecalificacion));
+            return ResponseEntity.status(HttpStatus.OK).body(this.sCalificacion.eliminarMCalificacion(mCalificacion));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }

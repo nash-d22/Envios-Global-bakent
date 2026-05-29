@@ -19,7 +19,7 @@ public class CEntrega {
         try {
             return ResponseEntity
                     .status(HttpStatus.CREATED)
-                    .body(this.sEntrega.adicionarRegistroEntrega(mEntrega));
+                    .body(this.sEntrega.adicionar(mEntrega));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
@@ -28,7 +28,7 @@ public class CEntrega {
     @GetMapping
     public ResponseEntity<?> listarRegistroEntrega() throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sEntrega.consultaGeneralEntrega());
+            return ResponseEntity.status(HttpStatus.OK).body(this.sEntrega.listar());
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
@@ -37,7 +37,7 @@ public class CEntrega {
     @GetMapping("/{ideentrega}")
     public ResponseEntity<?> consultaIndividualID(@PathVariable Integer ideentrega) throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sEntrega.consultaPorId(ideentrega));
+            return ResponseEntity.status(HttpStatus.OK).body(this.sEntrega.listar());
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
@@ -46,16 +46,16 @@ public class CEntrega {
     @PutMapping("/{ideentrega}")
     public ResponseEntity<?> modificarRegistroEntrega(@PathVariable Integer ideentrega, @RequestBody MEntrega mEntrega) throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sEntrega.modificarRegistroEntrega(ideentrega, mEntrega));
+            return ResponseEntity.status(HttpStatus.OK).body(this.sEntrega.editar( mEntrega));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
     }
 
     @DeleteMapping("/{ideentrega}")
-    public ResponseEntity<?> removerRegistroEntrega(@PathVariable Integer ideentrega) throws Exception {
+    public ResponseEntity<?> removerRegistroEntrega(MEntrega mEntrega) throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sEntrega.eliminarRegistroEntrega(ideentrega));
+            return ResponseEntity.status(HttpStatus.OK).body(this.sEntrega.eliminar( mEntrega ));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }

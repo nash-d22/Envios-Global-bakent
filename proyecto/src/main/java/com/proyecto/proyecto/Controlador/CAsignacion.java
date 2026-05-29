@@ -19,7 +19,7 @@ public class CAsignacion {
         try {
             return ResponseEntity
                     .status(HttpStatus.CREATED)
-                    .body(this.sAsignacion.adicionarRegistroAsignacion(mAsignacion));
+                    .body(this.sAsignacion.adicionar(mAsignacion));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
@@ -28,16 +28,16 @@ public class CAsignacion {
     @GetMapping
     public ResponseEntity<?> listarRegistroAsignacion() throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sAsignacion.consultaGeneralAsignacion());
+            return ResponseEntity.status(HttpStatus.OK).body(this.sAsignacion.listar());
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
     }
 
     @GetMapping("/{ideasignacion}")
-    public ResponseEntity<?> consultaIndividualID(@PathVariable Integer ideasignacion) throws Exception {
+    public ResponseEntity<?> consultaIndividualID(MAsignacion mAsignacion) throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sAsignacion.consultaPorId(ideasignacion));
+            return ResponseEntity.status(HttpStatus.OK).body(this.sAsignacion.buscarporide(mAsignacion));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
@@ -46,16 +46,16 @@ public class CAsignacion {
     @PutMapping("/{ideasignacion}")
     public ResponseEntity<?> modificarRegistroAsignacion(@PathVariable Integer ideasignacion, @RequestBody MAsignacion mAsignacion) throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sAsignacion.modificarRegistroAsignacion(ideasignacion, mAsignacion));
+            return ResponseEntity.status(HttpStatus.OK).body(this.sAsignacion.editar(mAsignacion));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
     }
 
     @DeleteMapping("/{ideasignacion}")
-    public ResponseEntity<?> removerRegistroAsignacion(@PathVariable Integer ideasignacion) throws Exception {
+    public ResponseEntity<?> removerRegistroAsignacion(MAsignacion mAsignacion) throws Exception {
         try {
-            return ResponseEntity.status(HttpStatus.OK).body(this.sAsignacion.eliminarRegistroAsignacion(ideasignacion));
+            return ResponseEntity.status(HttpStatus.OK).body(this.sAsignacion.eliminar(mAsignacion));
         } catch (Exception error) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error.getMessage());
         }
